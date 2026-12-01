@@ -1,0 +1,448 @@
+"use client";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import type { Locale } from "./locale";
+
+const en = {
+  announce: "Relief set · two 150 mL massage oils · $38",
+  announceCta: "View set",
+  nav: {
+    shop: "Shop",
+    oils: "Essential oils",
+    massage: "Massage",
+    body: "Bath & body",
+    sets: "Sets",
+    story: "Our story",
+  },
+  search: "Search",
+  searchPlaceholder: "Search lavender, massage, sets…",
+  openMenu: "Open menu",
+  close: "Close",
+  cart: "Bag",
+  heroKicker: "Botanical house · Cambodia",
+  heroTitle: "Oils for long days, quiet nights, and tired muscles",
+  heroBody:
+    "Single essential oils, ready-to-use massage oils, and small sets bottled for Cambodian homes. The whole shop switches between Khmer and English.",
+  heroPrimary: "Browse the collection",
+  heroSecondary: "Shop the $38 set",
+  statA: "2 × 150 mL",
+  statALabel: "Relief set",
+  statB: "$38",
+  statBLabel: "Set price",
+  statC: "5 botanicals",
+  statCLabel: "In the muscle oils",
+  heroNotes: ["Massage oils are ready for skin", "Dilute the dropper singles", "Khmer and English"],
+  ticker: [
+    "Joint and muscle comfort",
+    "Single oils",
+    "Roll-ons",
+    "Bath oils",
+    "Giftable sets",
+    "Carrier oils",
+  ],
+  categoriesKicker: "Collections",
+  categoriesTitle: "Shop the way you use them",
+  featuredKicker: "In the atelier",
+  featuredTitle: "Start with what people reach for",
+  viewAll: "View all",
+  offerKicker: "This month",
+  offerTitle: "Two massage oils, one price",
+  offerBody:
+    "Natural Pain Relief and Cosmos Power, 150 mL each. For joints and muscles after work, travel, or training.",
+  offerCta: "Add the set · $38",
+  offerImageAlt: "HIKARI poster for the two-bottle massage oil set priced at $38",
+  ritualKicker: "How to use",
+  ritualTitle: "A simple daily ritual",
+  steps: [
+    {
+      n: "01",
+      title: "Pick the purpose",
+      body: "Sleep, breath, skin, or muscle comfort. Filter the shop by benefit.",
+    },
+    {
+      n: "02",
+      title: "Choose the format",
+      body: "A single dropper, a blend, a roll-on, or a massage oil ready for skin.",
+    },
+    {
+      n: "03",
+      title: "Use a little",
+      body: "Diffuse singles in water. Dilute them before they touch skin. Massage oils can go on tired areas.",
+    },
+  ],
+  guideKicker: "Find a match",
+  guideTitle: "Benefits, not a wall of checkboxes",
+  benefits: {
+    calm: "Calming",
+    relief: "Muscle comfort",
+    energy: "Uplifting",
+    skin: "Skin",
+    sleep: "Sleep",
+    breath: "Easy breath",
+  },
+  scents: {
+    citrus: "Citrus",
+    herbal: "Herbal",
+    floral: "Floral",
+    minty: "Mint",
+    spicy: "Spice",
+    woody: "Wood",
+    light: "Light",
+  },
+  categories: {
+    all: "All",
+    singles: "Singles",
+    blends: "Blends",
+    massage: "Massage oils",
+    "roll-ons": "Roll-ons",
+    bath: "Bath & body",
+    sets: "Sets",
+    carriers: "Carrier oils",
+  },
+  categoryBlurb: {
+    all: "Every bottle in the HIKARI shop, from dropper singles to the relief set.",
+    singles: "One plant, one bottle. Diffuse them, or dilute before skin.",
+    blends: "Short recipes for breath, muscle warmth, and the evening.",
+    massage: "Ready-to-use oils for joints and tired muscles.",
+    "roll-ons": "Pre-diluted, pocket size.",
+    bath: "Rinse-off oils for the end of a shower.",
+    sets: "Paired bottles, including the $38 relief set.",
+    carriers: "Neutral oil for diluting singles at home.",
+  },
+  shopTitle: "All botanicals",
+  sortLabel: "Sort",
+  sortFeatured: "Featured",
+  sortPriceAsc: "Price, low to high",
+  sortPriceDesc: "Price, high to low",
+  sortName: "Name",
+  sortRating: "Top rated",
+  size: "Size",
+  scent: "Scent",
+  benefit: "Benefit",
+  price: "Price",
+  priceAny: "Any price",
+  priceUnder15: "Under $15",
+  priceUnder25: "Under $25",
+  priceOver25: "$25 and up",
+  clear: "Clear filters",
+  products: "products",
+  emptyShop: "Nothing matches those filters.",
+  resultsFor: "Results for",
+  add: "Add to bag",
+  best: "Best seller",
+  new: "New",
+  setBadge: "Set",
+  organic: "Organic",
+  reviews: "reviews",
+  home: "Home",
+  aboutThis: "About this oil",
+  ingredients: "Ingredients",
+  howTo: "How to use",
+  safety: "Safety",
+  related: "Pairs well with",
+  remove: "Remove",
+  subtotal: "Subtotal",
+  shippingNote: "Shipping and tax are not calculated in this preview.",
+  checkout: "Checkout",
+  checkoutTitle: "Checkout is a preview",
+  checkoutBody:
+    "This storefront does not take payment or send orders. Your bag stays in this browser only.",
+  continue: "Keep browsing",
+  emptyBag: "Your bag is empty",
+  emptyBagBody: "Add a single oil or the relief set to see it here.",
+  storyKicker: "Our story",
+  storyTitle: "A Cambodian house for everyday botanicals",
+  storyLead:
+    "HIKARI bottles massage oils for after a long day, and essential oils for home rituals. Khmer and English stay side by side on every page.",
+  storyBody:
+    "The shop follows the shape of a full essential-oil house: singles, blends, roll-ons, bath oils, carriers, and sets. The interface is its own — a paper atelier, not a crowded catalog. Prices in this preview are samples so you can click through the bag.",
+  valuesTitle: "What the shop is built around",
+  values: [
+    {
+      title: "Named plants",
+      body: "Singles stay single. Blends and massage oils list what is inside.",
+    },
+    {
+      title: "Skin and air, kept apart",
+      body: "Massage oils and roll-ons are ready for skin. Dropper singles are for diffusing or diluting.",
+    },
+    {
+      title: "Two languages",
+      body: "Switch between Khmer and English without leaving the page. The bag remembers either way.",
+    },
+  ],
+  contactTitle: "Write to the atelier",
+  contactBody: "A preview form. Nothing is sent to a server.",
+  name: "Name",
+  email: "Email",
+  message: "Message",
+  send: "Send note",
+  sent: "Kept on this device for this visit only. No message was sent.",
+  footerShop: "Shop",
+  footerHouse: "House",
+  footerNote: "Frontend template. Orders are not processed.",
+  rights: "All rights reserved.",
+  notFound: "This page is not in the shop.",
+  backHome: "Back home",
+  from: "From",
+  decrease: "Decrease quantity",
+  increase: "Increase quantity",
+  menu: "Menu",
+  newsletterKicker: "Notes",
+  newsletterTitle: "New bottles, in the language you prefer",
+  newsletterBody: "Leave an email to preview the list. It stays on this device only.",
+  newsletterPlaceholder: "Email address",
+  newsletterButton: "Join the list",
+  newsletterDone: "Saved on this device. No email was sent.",
+  skip: "Skip to content",
+  qty: "Quantity",
+  bagTitle: "Your bag",
+  missing: "This bottle is not in the shop.",
+};
+
+const km: typeof en = {
+  announce: "ឈុតបំបាត់ការឈឺ · ប្រេងម៉ាស្សា ២ដប ១៥០មល · $38",
+  announceCta: "មើលឈុត",
+  nav: {
+    shop: "ហាង",
+    oils: "ប្រេងក្រអូប",
+    massage: "ប្រេងម៉ាស្សា",
+    body: "ថែរកាយ",
+    sets: "ឈុត",
+    story: "រឿងរបស់យើង",
+  },
+  search: "ស្វែងរក",
+  searchPlaceholder: "ស្វែងរក ប្រេងម៉ាស្សា ឈុត…",
+  openMenu: "បើកម៉ឺនុយ",
+  close: "បិទ",
+  cart: "កន្ត្រក",
+  heroKicker: "ផ្ទះរុក្ខជាតិ · កម្ពុជា",
+  heroTitle: "ប្រេងសម្រាប់ថ្ងៃវែង យប់ស្ងប់ និងសាច់ដុំនឿយហត់",
+  heroBody:
+    "ប្រេងក្រអូបឯក ប្រេងម៉ាស្សារួចប្រើ និងឈុតតូចៗ សម្រាប់គេហដ្ឋានខ្មែរ។ ហាងទាំងមូលប្តូរបានរវាងភាសាខ្មែរ និងអង់គ្លេស។",
+  heroPrimary: "មើលផលិតផល",
+  heroSecondary: "ទិញឈុត $38",
+  statA: "២ × ១៥០មល",
+  statALabel: "ឈុតបំបាត់ការឈឺ",
+  statB: "$38",
+  statBLabel: "តម្លៃឈុត",
+  statC: "រុក្ខជាតិ ៥",
+  statCLabel: "ក្នុងប្រេងសាច់ដុំ",
+  heroNotes: ["ប្រេងម៉ាស្សារួចប្រើ", "ប្រេងឯកត្រូវលាយ", "ខ្មែរ និងអង់គ្លេស"],
+  ticker: [
+    "សន្លាក់ និងសាច់ដុំ",
+    "ប្រេងឯក",
+    "ប្រេងរំកិល",
+    "ប្រេងងូតទឹក",
+    "ឈុតអំណោយ",
+    "ប្រេងគោល",
+  ],
+  categoriesKicker: "ប្រភេទ",
+  categoriesTitle: "ជ្រើសតាមរបៀបប្រើ",
+  featuredKicker: "ក្នុងហាង",
+  featuredTitle: "ចាប់ផ្តើមពីដបដែលគេរើសញឹក",
+  viewAll: "មើលទាំងអស់",
+  offerKicker: "ខែនេះ",
+  offerTitle: "ប្រេងម៉ាស្សាពីរដប តម្លៃមួយ",
+  offerBody:
+    "Natural Pain Relief និង Cosmos Power ដប ១៥០មល។ សម្រាប់សន្លាក់ និងសាច់ដុំ ក្រោយធ្វើការ ធ្វើដំណើរ ឬហាត់ប្រាណ។",
+  offerCta: "ដាក់ឈុតក្នុងកន្ត្រក · $38",
+  offerImageAlt: "ផ្ទាំងហ៊ីការីសម្រាប់ឈុតប្រេងម៉ាស្សាពីរដប តម្លៃ $38",
+  ritualKicker: "របៀបប្រើ",
+  ritualTitle: "ទម្លាប់ប្រចាំថ្ងៃងាយៗ",
+  steps: [
+    {
+      n: "០១",
+      title: "ជ្រើសគោលបំណង",
+      body: "ការគេង ដង្ហើម ស្បែក ឬសាច់ដុំ។ តម្រងហាងតាមអត្ថប្រយោជន៍។",
+    },
+    {
+      n: "០២",
+      title: "ជ្រើសទម្រង់",
+      body: "ដបឯក ប្រេងលាយ ប្រេងរំកិល ឬប្រេងម៉ាស្សារួចលាប។",
+    },
+    {
+      n: "០៣",
+      title: "ប្រើបន្តិច",
+      body: "ប្រេងឯកបាចក្នុងទឹក។ លាយមុនប៉ះស្បែក។ ប្រេងម៉ាស្សាលាបលើកន្លែងនឿយហត់។",
+    },
+  ],
+  guideKicker: "ស្វែងរកឲ្យត្រូវ",
+  guideTitle: "អត្ថប្រយោជន៍ មិនមែនប្រអប់ធីកវែង",
+  benefits: {
+    calm: "សម្រាក",
+    relief: "សាច់ដុំ",
+    energy: "ស្រស់ស្រាយ",
+    skin: "ស្បែក",
+    sleep: "គេង",
+    breath: "ដង្ហើម",
+  },
+  scents: {
+    citrus: "ក្រូច",
+    herbal: "ឱសថ",
+    floral: "ផ្កា",
+    minty: "ជីអង្កាម",
+    spicy: "ហឹរ",
+    woody: "ឈើ",
+    light: "ស្រាល",
+  },
+  categories: {
+    all: "ទាំងអស់",
+    singles: "ប្រេងឯក",
+    blends: "ប្រេងលាយ",
+    massage: "ប្រេងម៉ាស្សា",
+    "roll-ons": "ប្រេងរំកិល",
+    bath: "ងូតទឹក",
+    sets: "ឈុត",
+    carriers: "ប្រេងគោល",
+  },
+  categoryBlurb: {
+    all: "គ្រប់ដបក្នុងហាងហ៊ីការី ពីប្រេងឯក ដល់ឈុតបំបាត់ការឈឺ។",
+    singles: "រុក្ខជាតិមួយ ដបមួយ។ បាចក្លិន ឬលាយមុនប៉ះស្បែក។",
+    blends: "រូបមន្តខ្លី សម្រាប់ដង្ហើម កំដៅសាច់ដុំ និងល្ងាច។",
+    massage: "ប្រេងរួចប្រើ សម្រាប់សន្លាក់ និងសាច់ដុំនឿយហត់។",
+    "roll-ons": "លាយរួច ទំហំដាក់ហោប៉ៅ។",
+    bath: "ប្រេងលាងចេញ សម្រាប់ចុងផ្កាឈូក។",
+    sets: "ដបផ្គូផ្គង រួមទាំងឈុត $38។",
+    carriers: "ប្រេងស្ងាត់ សម្រាប់លាយប្រេងឯកនៅផ្ទះ។",
+  },
+  shopTitle: "រុក្ខជាតិទាំងអស់",
+  sortLabel: "តម្រៀប",
+  sortFeatured: "ពិសេស",
+  sortPriceAsc: "តម្លៃ ទាបទៅខ្ពស់",
+  sortPriceDesc: "តម្លៃ ខ្ពស់ទៅទាប",
+  sortName: "ឈ្មោះ",
+  sortRating: "ពិន្ទុខ្ពស់",
+  size: "ទំហំ",
+  scent: "ក្លិន",
+  benefit: "អត្ថប្រយោជន៍",
+  price: "តម្លៃ",
+  priceAny: "គ្រប់តម្លៃ",
+  priceUnder15: "ក្រោម $15",
+  priceUnder25: "ក្រោម $25",
+  priceOver25: "$25 ឡើង",
+  clear: "សម្អាតតម្រង",
+  products: "ផលិតផល",
+  emptyShop: "គ្មានផលិតផលត្រូវនឹងតម្រងនេះទេ។",
+  resultsFor: "លទ្ធផលសម្រាប់",
+  add: "ដាក់ក្នុងកន្ត្រក",
+  best: "លក់ដាច់",
+  new: "ថ្មី",
+  setBadge: "ឈុត",
+  organic: "សរីរាង្គ",
+  reviews: "វាយតម្លៃ",
+  home: "ដើម",
+  aboutThis: "អំពីប្រេងនេះ",
+  ingredients: "គ្រឿងផ្សំ",
+  howTo: "របៀបប្រើ",
+  safety: "សុវត្ថិភាព",
+  related: "ប្រើជាមួយ",
+  remove: "លុប",
+  subtotal: "សរុបរង",
+  shippingNote: "ថ្លៃដឹក និងពន្ធ មិនបានគណនាក្នុងគំរូនេះទេ។",
+  checkout: "ទូទាត់",
+  checkoutTitle: "ការទូទាត់ជាគំរូប៉ុណ្ណោះ",
+  checkoutBody:
+    "ហាងនេះមិនទទួលប្រាក់ ឬផ្ញើការកុម្ម៉ង់ទេ។ កន្ត្រកនៅតែក្នុងកម្មវិធីរុករកនេះ។",
+  continue: "បន្តមើល",
+  emptyBag: "កន្ត្រកនៅទទេ",
+  emptyBagBody: "បន្ថែមប្រេងឯក ឬឈុតបំបាត់ការឈឺ ដើម្បីមើលនៅទីនេះ។",
+  storyKicker: "រឿងរបស់យើង",
+  storyTitle: "ផ្ទះខ្មែរសម្រាប់រុក្ខជាតិប្រចាំថ្ងៃ",
+  storyLead:
+    "ហ៊ីការី ដាក់ដបប្រេងម៉ាស្សាសម្រាប់ក្រោយថ្ងៃវែង និងប្រេងក្រអូបសម្រាប់ទម្លាប់នៅផ្ទះ។ ភាសាខ្មែរ និងអង់គ្លេសនៅជាប់គ្នាគ្រប់ទំព័រ។",
+  storyBody:
+    "ហាងមានរាងដូចផ្ទះប្រេងក្រអូបពេញលេញ៖ ប្រេងឯក ប្រេងលាយ ប្រេងរំកិល ប្រេងងូតទឹក ប្រេងគោល និងឈុត។ ទំព័រមុខជារបស់ខ្លួន — ហាងក្រដាសស្ងប់ មិនមែនកាតាឡុកណែន។ តម្លៃក្នុងគំរូនេះសម្រាប់សាកចុចកន្ត្រក។",
+  valuesTitle: "ហាងនេះសង់ជុំវិញអ្វី",
+  values: [
+    {
+      title: "ឈ្មោះរុក្ខជាតិច្បាស់",
+      body: "ប្រេងឯកនៅឯក។ ប្រេងលាយ និងប្រេងម៉ាស្សា សរសេរគ្រឿងផ្សំ។",
+    },
+    {
+      title: "ស្បែក និងខ្យល់ ដាច់ពីគ្នា",
+      body: "ប្រេងម៉ាស្សា និងប្រេងរំកិល រួចសម្រាប់ស្បែក។ ប្រេងឯកសម្រាប់បាចក្លិន ឬលាយ។",
+    },
+    {
+      title: "ពីរភាសា",
+      body: "ប្តូរខ្មែរ និងអង់គ្លេស ដោយមិនចាកចេញពីទំព័រ។ កន្ត្រកនៅដដែល។",
+    },
+  ],
+  contactTitle: "សរសេរមកហាង",
+  contactBody: "ទម្រង់គំរូ។ មិនមានអ្វីផ្ញើទៅម៉ាស៊ីនមេទេ។",
+  name: "ឈ្មោះ",
+  email: "អ៊ីមែល",
+  message: "សារ",
+  send: "ផ្ញើ",
+  sent: "រក្សាទុកលើឧបករណ៍នេះសម្រាប់ដងនេះប៉ុណ្ណោះ។ មិនមានសារត្រូវបានផ្ញើទេ។",
+  footerShop: "ហាង",
+  footerHouse: "ផ្ទះ",
+  footerNote: "គំរូផ្នែកមុខហាង។ មិនទាន់ដំណើរការការកុម្ម៉ង់។",
+  rights: "រក្សាសិទ្ធិគ្រប់យ៉ាង។",
+  notFound: "ទំព័រនេះមិនមានក្នុងហាងទេ។",
+  backHome: "ត្រឡប់ទៅដើម",
+  from: "ចាប់ពី",
+  decrease: "បន្ថយចំនួន",
+  increase: "បង្កើនចំនួន",
+  menu: "ម៉ឺនុយ",
+  newsletterKicker: "ព័ត៌មាន",
+  newsletterTitle: "ដបថ្មី តាមភាសាដែលអ្នកជ្រើស",
+  newsletterBody: "ទុកអ៊ីមែលដើម្បីសាកបញ្ជី។ វានៅលើឧបករណ៍នេះប៉ុណ្ណោះ។",
+  newsletterPlaceholder: "អាសយដ្ឋានអ៊ីមែល",
+  newsletterButton: "ចុះឈ្មោះ",
+  newsletterDone: "រក្សាទុកលើឧបករណ៍នេះ។ មិនមានអ៊ីមែលត្រូវបានផ្ញើទេ។",
+  skip: "រំលងទៅមាតិកា",
+  qty: "ចំនួន",
+  bagTitle: "កន្ត្រករបស់អ្នក",
+  missing: "ដបនេះមិនមានក្នុងហាងទេ។",
+};
+
+const messages = { en, km };
+export type Messages = typeof en;
+
+type I18nValue = {
+  locale: Locale;
+  setLocale: (locale: Locale) => void;
+  t: Messages;
+};
+
+const I18nContext = createContext<I18nValue | null>(null);
+
+export function I18nProvider({
+  initialLocale,
+  children,
+}: {
+  initialLocale: Locale;
+  children: ReactNode;
+}) {
+  const [locale, setLocaleState] = useState(initialLocale);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const setLocale = (next: Locale) => {
+    document.cookie = `hikari-locale=${next}; path=/; max-age=31536000; samesite=lax`;
+    setLocaleState(next);
+  };
+
+  const value = useMemo(
+    () => ({ locale, setLocale, t: messages[locale] }),
+    [locale],
+  );
+
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+}
+
+export function useI18n() {
+  const value = useContext(I18nContext);
+  if (!value) throw new Error("useI18n must be used within I18nProvider");
+  return value;
+}

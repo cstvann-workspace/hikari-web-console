@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #f3eee4;
+  --paper: #fbf7f1;
+  --ink: #17241c;
+  --forest: #143027;
+  --moss: #2f6a45;
+  --gold: #e2b340;
+  --sun: #e23b2b;
+  --mist: #e5efe6;
+  --clay: #8d6846;
+  --line: #e3d7c6;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-forest: var(--forest);
+  --color-moss: var(--moss);
+  --color-gold: var(--gold);
+  --color-sun: var(--sun);
+  --color-mist: var(--mist);
+  --color-clay: var(--clay);
+  --color-line: var(--line);
+  --font-sans: var(--font-noto), sans-serif;
+  --font-display: var(--font-fraunces), var(--font-noto), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+html[lang="km"] body {
+  line-height: 1.75;
+}
+
+html[lang="km"] h1,
+html[lang="km"] h2 {
+  line-height: 1.4;
+}
+
+button,
+[type="button"],
+[type="submit"] {
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: #e2b340;
+  color: #143027;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }
